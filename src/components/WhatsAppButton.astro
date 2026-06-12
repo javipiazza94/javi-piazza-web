@@ -1,0 +1,32 @@
+---
+const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER ?? '34600000000';
+const message = encodeURIComponent('Hola, me interesa conocer tus servicios de soluciones digitales');
+const href = `https://wa.me/${whatsappNumber}?text=${message}`;
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="fixed bottom-6 right-6 z-50 flex items-center gap-3 group"
+  aria-label="Contactar por WhatsApp"
+>
+  <!-- Tooltip -->
+  <span
+    class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200 bg-brand-primary text-white text-xs font-medium px-3 py-2 rounded-lg shadow-float whitespace-nowrap"
+    aria-hidden="true"
+  >
+    Escríbeme por WhatsApp
+  </span>
+
+  <!-- Botón circular -->
+  <div class="relative">
+    <!-- Anillo de pulso -->
+    <span class="absolute inset-0 rounded-full bg-[#25D366] animate-ping opacity-25" aria-hidden="true"></span>
+    <div class="relative w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1ebe57] shadow-float flex items-center justify-center transition-all duration-200 hover:scale-110">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+        <path d="M20.52 3.48A11.94 11.94 0 0012 0C5.373 0 0 5.373 0 12c0 2.11.55 4.082 1.512 5.797L0 24l6.335-1.663A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12 0-3.204-1.248-6.214-3.48-8.52zm-8.52 18.44a9.9 9.9 0 01-5.04-1.38l-.36-.214-3.756.985.998-3.648-.235-.374A9.86 9.86 0 012.1 12c0-5.46 4.44-9.9 9.9-9.9a9.86 9.86 0 016.997 2.903A9.864 9.864 0 0121.9 12c0 5.46-4.44 9.9-9.9 9.9zm5.43-7.403c-.298-.149-1.764-.87-2.036-.969-.273-.099-.471-.149-.67.15-.198.298-.767.969-.941 1.167-.174.199-.347.224-.645.075-.298-.15-1.258-.464-2.396-1.48-.885-.79-1.484-1.765-1.657-2.063-.174-.298-.019-.459.13-.608.134-.133.298-.347.447-.52.149-.174.198-.299.298-.498.099-.198.05-.372-.025-.521-.075-.149-.67-1.612-.918-2.207-.242-.579-.487-.5-.67-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      </svg>
+    </div>
+  </div>
+</a>

@@ -1,0 +1,134 @@
+---
+const links = [
+  { href: '#servicios', label: 'Servicios' },
+  { href: '#sobre-mi', label: 'Sobre mí' },
+  { href: '#precios', label: 'Precios' },
+  { href: '#contacto', label: 'Contacto' },
+];
+---
+
+<nav
+  id="main-nav"
+  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+  aria-label="Navegación principal"
+>
+  <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="#hero" class="flex flex-col leading-none group" aria-label="Javi Piazza — Inicio">
+      <span class="font-display text-xl font-bold text-brand-primary group-hover:text-brand-accent transition-colors">
+        Javi Piazza
+      </span>
+      <span class="text-[11px] font-body font-medium text-brand-muted tracking-wide">
+        Soluciones Digitales
+      </span>
+    </a>
+
+    <!-- Desktop links -->
+    <ul class="hidden md:flex items-center gap-8" role="list">
+      {links.map(({ href, label }) => (
+        <li>
+          <a
+            href={href}
+            class="text-[15px] font-medium text-brand-text hover:text-brand-accent transition-colors duration-200 relative group"
+          >
+            {label}
+            <span class="absolute -bottom-0.5 left-0 right-0 h-0.5 bg-brand-accent scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left rounded-full"></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <!-- Desktop CTA -->
+    <a
+      href="#contacto"
+      class="hidden md:inline-flex items-center gap-2 bg-brand-accent hover:bg-brand-accent-dark text-white font-semibold text-sm px-5 py-2.5 rounded-lg transition-colors duration-200 shadow-sm"
+    >
+      Hablemos
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+
+    <!-- Mobile hamburger -->
+    <button
+      id="menu-btn"
+      class="md:hidden p-2 rounded-lg text-brand-primary hover:bg-brand-surface transition-colors"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <svg id="icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <svg id="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="hidden">
+        <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div
+    id="mobile-menu"
+    class="hidden md:hidden bg-white border-t border-brand-surface shadow-lg"
+    role="menu"
+  >
+    <ul class="max-w-6xl mx-auto px-6 py-4 flex flex-col gap-1" role="list">
+      {links.map(({ href, label }) => (
+        <li role="none">
+          <a
+            href={href}
+            role="menuitem"
+            class="block px-3 py-3 text-brand-text font-medium rounded-lg hover:bg-brand-surface hover:text-brand-accent transition-colors"
+          >
+            {label}
+          </a>
+        </li>
+      ))}
+      <li role="none" class="pt-2 border-t border-brand-surface mt-1">
+        <a
+          href="#contacto"
+          role="menuitem"
+          class="block px-3 py-3 bg-brand-accent text-white font-semibold rounded-lg text-center hover:bg-brand-accent-dark transition-colors"
+        >
+          Hablemos →
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<script>
+  const nav = document.getElementById('main-nav');
+  const menuBtn = document.getElementById('menu-btn') as HTMLButtonElement;
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconMenu = document.getElementById('icon-menu');
+  const iconClose = document.getElementById('icon-close');
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      nav?.classList.add('nav-scrolled');
+    } else {
+      nav?.classList.remove('nav-scrolled');
+    }
+  }, { passive: true });
+
+  // Mobile menu toggle
+  menuBtn?.addEventListener('click', () => {
+    const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+    menuBtn.setAttribute('aria-expanded', String(!isOpen));
+    mobileMenu?.classList.toggle('hidden');
+    iconMenu?.classList.toggle('hidden');
+    iconClose?.classList.toggle('hidden');
+  });
+
+  // Close mobile menu on link click
+  mobileMenu?.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      menuBtn.setAttribute('aria-expanded', 'false');
+      mobileMenu.classList.add('hidden');
+      iconMenu?.classList.remove('hidden');
+      iconClose?.classList.add('hidden');
+    });
+  });
+</script>

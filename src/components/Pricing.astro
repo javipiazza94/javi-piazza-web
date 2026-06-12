@@ -1,0 +1,72 @@
+---
+const plans = [
+  { name: 'Web Llave en Mano', from: '500€', recurring: '35€/mes', icon: '🖥️' },
+  { name: 'Landing Page', from: '300€', recurring: null, icon: '⚡' },
+  { name: 'Dashboard Financiero', from: '400€', recurring: '30€/mes', icon: '📊' },
+  { name: 'Mini-CRM a Medida', from: '1.500€', recurring: '50€/mes', icon: '🤝' },
+  { name: 'Automatización con IA', from: '500€', recurring: 'Por proyecto', icon: '🤖' },
+];
+---
+
+<section id="precios" class="py-20 lg:py-28 bg-brand-surface" aria-labelledby="pricing-heading">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="text-center mb-16 reveal">
+      <p class="text-brand-accent font-semibold text-sm tracking-wide uppercase mb-4">Tarifas</p>
+      <h2 id="pricing-heading" class="font-display text-3xl md:text-4xl font-bold text-brand-primary mb-4">
+        Precios claros, sin sorpresas
+      </h2>
+      <p class="text-brand-muted text-lg">
+        Todos los proyectos incluyen reunión inicial gratuita y presupuesto detallado.
+      </p>
+    </div>
+
+    <!-- Grid de precios -->
+    <div class="reveal bg-white rounded-2xl shadow-card border border-brand-surface overflow-hidden mb-8">
+      <!-- Cabecera -->
+      <div class="grid grid-cols-3 bg-brand-primary text-white text-sm font-semibold px-6 py-4">
+        <div>Servicio</div>
+        <div class="text-center">Setup único</div>
+        <div class="text-center">Cuota mensual</div>
+      </div>
+
+      <!-- Filas -->
+      {plans.map((plan, i) => (
+        <div class={`grid grid-cols-3 px-6 py-4 items-center border-b last:border-0 border-brand-surface hover:bg-brand-bg/50 transition-colors ${i % 2 === 0 ? '' : 'bg-brand-bg/30'}`}>
+          <div class="flex items-center gap-3">
+            <span class="text-xl" aria-hidden="true">{plan.icon}</span>
+            <span class="font-medium text-brand-text text-sm">{plan.name}</span>
+          </div>
+          <div class="text-center">
+            <span class="font-display font-bold text-brand-primary">Desde {plan.from}</span>
+          </div>
+          <div class="text-center text-sm text-brand-muted">
+            {plan.recurring ?? '—'}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Notas y CTA -->
+    <div class="reveal text-center space-y-6">
+      <p class="text-sm text-brand-muted">
+        Todos los precios sin IVA · Presupuesto personalizado sin compromiso
+      </p>
+      <div class="bg-brand-primary/5 border border-brand-primary/10 rounded-xl p-5 inline-block text-left max-w-lg mx-auto">
+        <p class="text-brand-primary font-semibold mb-1">¿No sabes qué necesitas?</p>
+        <p class="text-brand-muted text-sm mb-4">
+          Cuéntame tu situación y te digo en 48h si puedo ayudarte y qué costaría.
+          Sin compromiso, en español y sin tecnicismos.
+        </p>
+        <a
+          href="#contacto"
+          class="inline-flex items-center gap-2 bg-brand-accent hover:bg-brand-accent-dark text-white font-semibold text-sm px-5 py-2.5 rounded-lg transition-colors duration-200"
+        >
+          Te ayudo a decidir
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

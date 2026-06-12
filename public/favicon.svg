@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#1B3A5C"/>
+  <!-- Monograma JP -->
+  <text x="10" y="46" font-family="sans-serif" font-size="34" font-weight="800" fill="#FAFAF7" letter-spacing="-2">JP</text>
+  <!-- Punto naranja -->
+  <circle cx="52" cy="46" r="5" fill="#D4763B"/>
+</svg>

@@ -1,0 +1,177 @@
+---
+const services = [
+  {
+    id: 'web',
+    icon: `<rect x="2" y="3" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
+    title: 'Web Profesional Llave en Mano',
+    tagline: 'Tu escaparate digital, listo para recibir clientes',
+    description: 'Una web que no solo existe, sino que trabaja para ti. Diseñada para aparecer en Google, funcionar perfectamente en el móvil y convertir visitantes en contactos.',
+    bullets: [
+      'Diseño profesional adaptado a tu imagen de marca',
+      'Optimizada para Google desde el primer día (SEO)',
+      'Formulario de contacto, WhatsApp y mapa integrados',
+      'Dominio y hosting configurados: tú no tocas nada técnico',
+      'Entrega en 2 semanas con formación incluida',
+    ],
+    price: 'Desde 500€',
+    extra: 'Mantenimiento desde 35€/mes',
+    accent: false,
+  },
+  {
+    id: 'landing',
+    icon: `<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
+    title: 'Landing Page y Embudo de Captación',
+    tagline: 'Convierte visitantes en clientes desde el primer día',
+    description: 'Una página de aterrizaje diseñada para una sola misión: que el visitante te llame, te escriba o deje sus datos. Perfecta para campañas de publicidad.',
+    bullets: [
+      'Diseño centrado en la conversión (no en la estética)',
+      'WhatsApp Business integrado y formularios inteligentes',
+      'Compatible con Google Ads y Meta Ads',
+      'Ideal para academias, clínicas, inmobiliarias y servicios locales',
+      'Métricas básicas incluidas',
+    ],
+    price: 'Desde 300€',
+    extra: null,
+    accent: false,
+  },
+  {
+    id: 'dashboard',
+    icon: `<path d="M3 3h7v9H3zM3 16h7v5H3zM14 12h7v9h-7zM14 3h7v5h-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
+    title: 'Dashboard Financiero para Autónomos',
+    tagline: 'Deja de adivinar. Decide con datos.',
+    description: 'Un panel visual con toda tu situación financiera en tiempo real. Sin hojas de Excel, sin sorpresas a final de trimestre, sin agobio.',
+    bullets: [
+      'Panel de ingresos, gastos y tesorería en una pantalla',
+      'Importa datos desde tu banco o introdúcelos manualmente',
+      'Previsión de flujo de caja para los próximos meses',
+      'Alertas automáticas cuando se superan límites de gasto',
+      'Preparado para exportar a tu gestor o asesor fiscal',
+    ],
+    price: 'Desde 400€ setup',
+    extra: 'O desde 30€/mes',
+    accent: true,
+  },
+  {
+    id: 'crm',
+    icon: `<path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
+    title: 'Mini-CRM a Medida para tu Sector',
+    tagline: 'Tu negocio organizado, sin herramientas genéricas',
+    description: 'Un sistema diseñado específicamente para lo que tú necesitas. No un Salesforce que te sobra por todos lados, sino exactamente lo que tu negocio pide.',
+    bullets: [
+      'Talleres: clientes, vehículos e historial de reparaciones',
+      'Clínicas: pacientes, citas y seguimiento de tratamientos',
+      'Academias: alumnos, pagos y control de asistencia',
+      'Cualquier sector: lo diseñamos juntos desde cero',
+      'Acceso desde móvil, tablet y ordenador',
+    ],
+    price: 'Desde 1.500€',
+    extra: 'Suscripción desde 50€/mes',
+    accent: false,
+  },
+  {
+    id: 'ia',
+    icon: `<path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2h-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
+    title: 'Automatizaciones con Inteligencia Artificial',
+    tagline: 'Ahorra horas de trabajo repetitivo cada semana',
+    description: 'Hay tareas que haces a mano cada día que un sistema puede hacer por ti en segundos. Documentos, formularios, correos, informes: todo susceptible de automatizarse.',
+    bullets: [
+      'Clasificación automática de facturas y documentos',
+      'Generación de presupuestos desde texto o correo electrónico',
+      'Extracción de datos de nóminas, contratos y escrituras',
+      'Resúmenes automáticos de reuniones y correos',
+      'Ideal para gestorías, asesorías y despachos',
+    ],
+    price: 'Desde 500€',
+    extra: 'Por proyecto',
+    accent: false,
+  },
+];
+---
+
+<section id="servicios" class="py-20 lg:py-28 bg-brand-bg" aria-labelledby="services-heading">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-16 reveal">
+      <p class="text-brand-accent font-semibold text-sm tracking-wide uppercase mb-4">Qué puedo hacer por ti</p>
+      <h2 id="services-heading" class="font-display text-3xl md:text-4xl font-bold text-brand-primary mb-4">
+        Servicios a medida para tu negocio
+      </h2>
+      <p class="text-brand-muted text-lg max-w-2xl mx-auto">
+        Cada proyecto empieza con una conversación. Nada de presupuestos ciegos ni soluciones enlatadas.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {services.map((service, i) => (
+        <article
+          class={`reveal reveal-delay-${(i % 3) + 1} flex flex-col rounded-2xl border transition-all duration-300 hover:shadow-card-hover ${
+            service.accent
+              ? 'bg-brand-primary border-brand-primary text-white shadow-float ring-2 ring-brand-accent ring-offset-2'
+              : 'bg-white border-brand-surface shadow-card hover:border-brand-accent/20'
+          }`}
+          aria-label={service.title}
+        >
+          <div class="p-6 flex-1">
+            <!-- Icono -->
+            <div class={`w-12 h-12 rounded-xl flex items-center justify-center mb-5 ${
+              service.accent ? 'bg-white/15' : 'bg-brand-surface'
+            }`}>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"
+                class={service.accent ? 'text-white' : 'text-brand-accent'}
+                set:html={service.icon}
+              />
+            </div>
+
+            <!-- Título y tagline -->
+            <h3 class={`font-display text-xl font-bold mb-1 ${service.accent ? 'text-white' : 'text-brand-primary'}`}>
+              {service.title}
+            </h3>
+            <p class={`text-sm font-medium mb-3 ${service.accent ? 'text-white/70' : 'text-brand-accent'}`}>
+              {service.tagline}
+            </p>
+
+            <p class={`text-sm leading-relaxed mb-5 ${service.accent ? 'text-white/80' : 'text-brand-muted'}`}>
+              {service.description}
+            </p>
+
+            <!-- Bullets -->
+            <ul class="space-y-2 mb-6">
+              {service.bullets.map(bullet => (
+                <li class="flex items-start gap-2.5">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class={`flex-shrink-0 mt-0.5 ${service.accent ? 'text-brand-accent' : 'text-brand-accent'}`} aria-hidden="true">
+                    <path d="M3 8l3.5 3.5 6.5-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span class={`text-sm ${service.accent ? 'text-white/85' : 'text-brand-text'}`}>{bullet}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Precio y CTA -->
+          <div class={`p-6 pt-0 border-t ${service.accent ? 'border-white/15' : 'border-brand-surface'}`}>
+            <div class={`flex items-baseline gap-1 mb-1 mt-5 ${service.accent ? '' : ''}`}>
+              <span class={`font-display text-2xl font-bold ${service.accent ? 'text-white' : 'text-brand-primary'}`}>
+                {service.price}
+              </span>
+            </div>
+            {service.extra && (
+              <p class={`text-xs mb-4 ${service.accent ? 'text-white/60' : 'text-brand-muted'}`}>
+                {service.extra}
+              </p>
+            )}
+            {!service.extra && <div class="mb-4"></div>}
+            <a
+              href="#contacto"
+              class={`block text-center text-sm font-semibold py-2.5 px-4 rounded-xl transition-all duration-200 ${
+                service.accent
+                  ? 'bg-brand-accent hover:bg-brand-accent-dark text-white'
+                  : 'bg-brand-surface hover:bg-brand-primary hover:text-white text-brand-primary'
+              }`}
+            >
+              Pedir presupuesto
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

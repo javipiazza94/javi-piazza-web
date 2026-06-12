@@ -1,0 +1,19 @@
+{
+  "name": "Javi Piazza — Soluciones Digitales",
+  "short_name": "Javi Piazza",
+  "description": "Desarrollo web, CRM a medida y automatización con IA para PYMEs y autónomos en Sevilla",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAFAF7",
+  "theme_color": "#1B3A5C",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "lang": "es",
+  "dir": "ltr"
+}

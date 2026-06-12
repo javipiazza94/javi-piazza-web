@@ -1,0 +1,65 @@
+---
+const painPoints = [
+  {
+    icon: `<path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
+    title: 'Pierdes clientes porque no te encuentran',
+    description: 'Tus competidores aparecen en Google y tú no. Cada día sin web es un cliente que se va a otro.',
+  },
+  {
+    icon: `<path d="M9 17H5a2 2 0 01-2-2V5a2 2 0 012-2h4m0 14h6a2 2 0 002-2V5a2 2 0 00-2-2H9m0 14V3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
+    title: 'Gestionas el negocio con libretas y WhatsApps',
+    description: 'Citas en papel, presupuestos en Word, facturas en Excel. Funciona hasta que deja de funcionar.',
+  },
+  {
+    icon: `<path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
+    title: 'Las herramientas del mercado son caras y genéricas',
+    description: 'Pagas por funcionalidades que no usas y te faltan las que sí necesitas. Y el soporte no entiende tu sector.',
+  },
+  {
+    icon: `<path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
+    title: 'Necesitas a alguien que hable tu idioma',
+    description: 'No un comercial que te vende lo que tiene. Alguien que entienda tu negocio antes de proponer nada.',
+  },
+];
+---
+
+<section class="py-20 lg:py-28 bg-brand-surface" aria-labelledby="problem-heading">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-16 reveal">
+      <h2 id="problem-heading" class="font-display text-3xl md:text-4xl font-bold text-brand-primary mb-4">
+        ¿Te suena esto?
+      </h2>
+      <p class="text-brand-muted text-lg max-w-xl mx-auto">
+        La mayoría de negocios tienen los mismos problemas digitales. Y todos tienen solución.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
+      {painPoints.map((point, i) => (
+        <div class={`reveal reveal-delay-${i + 1} bg-white rounded-xl p-6 shadow-card hover:shadow-card-hover transition-shadow duration-300 border border-white hover:border-brand-accent/20`}>
+          <div class="w-12 h-12 bg-brand-accent/10 rounded-xl flex items-center justify-center mb-4">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={point.icon} />
+          </div>
+          <h3 class="font-display font-bold text-brand-primary text-base mb-2 leading-snug">
+            {point.title}
+          </h3>
+          <p class="text-sm text-brand-muted leading-relaxed">
+            {point.description}
+          </p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Transición -->
+    <div class="reveal text-center">
+      <div class="inline-flex items-center gap-3 bg-brand-primary text-white px-8 py-4 rounded-2xl shadow-float">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p class="font-display font-semibold text-lg">
+          Yo puedo ayudarte con todo eso.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

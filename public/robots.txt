@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://javipiazza.com/sitemap-index.xml
