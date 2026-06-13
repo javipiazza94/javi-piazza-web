@@ -95,6 +95,26 @@ const schema = {
 
     <!-- Schema.org LocalBusiness -->
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+    <!-- Google Analytics 4 -->
+    {import.meta.env.PUBLIC_GA_MEASUREMENT_ID && (
+      <Fragment>
+        <script
+          is:inline
+          async
+          src={`https://www.googletagmanager.com/gtag/js?id=${import.meta.env.PUBLIC_GA_MEASUREMENT_ID}`}
+        ></script>
+        <script
+          is:inline
+          define:vars={{ gaId: import.meta.env.PUBLIC_GA_MEASUREMENT_ID }}
+        >
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', gaId);
+        </script>
+      </Fragment>
+    )}
   </head>
   <body class="overflow-x-hidden">
     <slot />
