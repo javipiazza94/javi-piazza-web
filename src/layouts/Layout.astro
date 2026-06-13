@@ -96,6 +96,10 @@ const schema = {
     <!-- Schema.org LocalBusiness -->
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 
+    <!-- Calendly widget -->
+    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" />
+    <script is:inline src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript"></script>
+
     <!-- Google Analytics 4 -->
     {import.meta.env.PUBLIC_GA_MEASUREMENT_ID && (
       <Fragment>
