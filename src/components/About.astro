@@ -1,4 +1,7 @@
 ---
+import { Image } from 'astro:assets';
+import profilePhoto from '../img/yo profesional.png';
+
 const credentials = [
   { label: 'Consultor SAP', detail: 'Procesos empresariales y gestión de proyectos' },
   { label: 'Planificación Financiera', detail: 'Análisis de datos y previsión de tesorería' },
@@ -10,22 +13,23 @@ const credentials = [
 <section id="sobre-mi" class="py-20 lg:py-28 bg-brand-bg" aria-labelledby="about-heading">
   <div class="max-w-6xl mx-auto px-6">
     <div class="grid lg:grid-cols-2 gap-16 items-center">
-      <!-- Foto placeholder -->
+      <!-- Foto real -->
       <div class="reveal flex justify-center lg:justify-start">
         <div class="relative">
           <!-- Marco decorativo -->
           <div class="absolute -top-4 -left-4 w-full h-full rounded-2xl border-2 border-brand-accent/30" aria-hidden="true"></div>
-          <!-- Placeholder foto -->
-          <div class="relative w-72 h-80 sm:w-80 sm:h-96 bg-brand-surface rounded-2xl overflow-hidden flex flex-col items-center justify-center gap-3 border border-brand-surface">
-            <!-- Icono de persona -->
-            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" class="text-brand-primary/30" aria-hidden="true">
-              <circle cx="32" cy="22" r="12" stroke="currentColor" stroke-width="2.5"/>
-              <path d="M10 54c0-12.15 9.85-22 22-22s22 9.85 22 22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-            </svg>
-            <div class="text-center px-6">
-              <p class="text-sm font-semibold text-brand-primary/50 mb-1">Tu foto aquí</p>
-              <p class="text-xs text-brand-muted/60">Reemplaza esta sección con tu imagen real</p>
-            </div>
+          <!-- Imagen -->
+          <div class="relative w-72 h-80 sm:w-80 sm:h-96 rounded-2xl overflow-hidden shadow-card">
+            <Image
+              src={profilePhoto}
+              alt="Javi Piazza — Consultor SAP y desarrollador full-stack en Sevilla"
+              width={400}
+              height={480}
+              class="w-full h-full object-cover object-top"
+              loading="eager"
+              format="webp"
+              quality={85}
+            />
             <!-- Badge de ubicación -->
             <div class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-white rounded-full px-4 py-1.5 shadow-card flex items-center gap-1.5 text-xs font-medium text-brand-primary whitespace-nowrap">
               <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
