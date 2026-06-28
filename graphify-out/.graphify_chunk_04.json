@@ -1,0 +1,44 @@
+{
+  "nodes": [
+    {
+      "id": "img_yo_profesional_portrait",
+      "label": "Professional Portrait Photo — Javi Piazza",
+      "file_type": "image",
+      "source_file": "src/img/yo profesional.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": "Javi Piazza",
+      "contributor": null,
+      "description": "Studio professional headshot of a young man (late 20s/early 30s) with short dark brown hair and a trimmed beard. Wearing a dark charcoal double-breasted suit jacket, white dress shirt, and black knitted tie with a small gold lapel pin on the left lapel. Arms crossed in a confident yet approachable pose against a plain white/light-grey studio background. Well-lit with professional studio lighting. Formal professional style. Filename 'yo profesional' (Spanish for 'me professional') identifies this as the website owner's personal portrait, intended for the About section of the javi-piazza-web personal business site.",
+      "visual_style": "formal_professional_studio",
+      "subject": "male_portrait_headshot",
+      "mood": "confident_approachable",
+      "background": "white_studio_plain",
+      "pose": "arms_crossed_frontal",
+      "attire": "dark_charcoal_double_breasted_suit_black_knit_tie_white_shirt_gold_lapel_pin",
+      "purpose": "about_section_owner_headshot"
+    }
+  ],
+  "edges": [
+    {
+      "from": "img_yo_profesional_portrait",
+      "to": "component_about",
+      "relation": "INTENDED_FOR",
+      "extraction_type": "INFERRED",
+      "confidence_score": 0.85,
+      "note": "CLAUDE.md explicitly states About.astro has a 'placeholder foto (reemplazar con imagen real)'; this professional portrait is the real image to replace it"
+    },
+    {
+      "from": "img_yo_profesional_portrait",
+      "to": "person_javi_piazza",
+      "relation": "DEPICTS",
+      "extraction_type": "INFERRED",
+      "confidence_score": 0.85,
+      "note": "Filename 'yo profesional' (Spanish first-person 'me professional') and placement in the owner's personal business website strongly indicate this is a portrait of site owner Javi Piazza"
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0
+}
