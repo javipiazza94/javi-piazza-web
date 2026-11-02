@@ -179,16 +179,16 @@ const initialWhatsAppUrl = buildWhatsAppUrl(whatsappNumber, initialResult.whatsa
               {initialResult.monthlyHoursSaved} horas/mes
             </span>
             <span class="text-xs text-white/60 block mt-1">
-              Equivalente a más de {(initialResult.monthlyHoursSaved / 8).toFixed(1)} jornadas laborales al mes.
+              ≈ <span id="out-workdays">{initialResult.workdaysSaved}</span> jornadas completas de trabajo al mes.
             </span>
           </div>
 
           <!-- Card Dinero -->
           <div class="bg-brand-accent/20 rounded-xl p-4 border border-brand-accent/40 mb-6 backdrop-blur-sm">
-            <span class="text-xs text-brand-accent block mb-1 font-semibold">
+            <span class="text-xs text-white/80 block mb-1 font-semibold">
               Ahorro económico anual estimado
             </span>
-            <span id="out-money" class="font-display text-3xl lg:text-4xl font-bold text-brand-accent block">
+            <span id="out-money" class="font-display text-3xl lg:text-4xl font-bold text-amber-300 block">
               {formatNumber(initialResult.annualSavings)} €/año
             </span>
             <span class="text-xs text-white/70 block mt-1">
@@ -266,6 +266,7 @@ const initialWhatsAppUrl = buildWhatsAppUrl(whatsappNumber, initialResult.whatsa
   const valTeam = document.getElementById('val-team');
 
   const outHours = document.getElementById('out-hours');
+  const outWorkdays = document.getElementById('out-workdays');
   const outMoney = document.getElementById('out-money');
   const outDiagnosis = document.getElementById('out-diagnosis');
   const roiCta = document.getElementById('roi-cta') as HTMLAnchorElement | null;
@@ -298,6 +299,7 @@ const initialWhatsAppUrl = buildWhatsAppUrl(whatsappNumber, initialResult.whatsa
     });
 
     if (outHours) outHours.textContent = `${result.monthlyHoursSaved} horas/mes`;
+    if (outWorkdays) outWorkdays.textContent = String(result.workdaysSaved);
     if (outMoney) outMoney.textContent = `${formatNumber(result.annualSavings)} €/año`;
     if (outDiagnosis) outDiagnosis.textContent = result.diagnosis;
 
@@ -313,4 +315,7 @@ const initialWhatsAppUrl = buildWhatsAppUrl(whatsappNumber, initialResult.whatsa
   hoursInput?.addEventListener('input', update);
   costInput?.addEventListener('input', update);
   teamInput?.addEventListener('input', update);
+
+  // Initialize on load to synchronize any browser-restored input values
+  update();
 </script>
