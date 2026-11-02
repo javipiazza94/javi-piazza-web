@@ -1,0 +1,316 @@
+---
+import {
+  ROI_LIMITS,
+  calculateRoi,
+  buildWhatsAppUrl,
+  formatNumber,
+} from '../lib/roi';
+
+const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER ?? '34600000000';
+
+const initialResult = calculateRoi({
+  hoursPerWeek: ROI_LIMITS.HOURS_PER_WEEK.default,
+  hourlyCost: ROI_LIMITS.HOURLY_COST.default,
+  teamSize: ROI_LIMITS.TEAM_SIZE.default,
+});
+
+const initialWhatsAppUrl = buildWhatsAppUrl(whatsappNumber, initialResult.whatsappMessage);
+---
+
+<section
+  id="calculadora"
+  class="py-20 lg:py-28 bg-brand-surface border-t border-brand-surface"
+  aria-labelledby="roi-heading"
+>
+  <div class="max-w-6xl mx-auto px-6">
+    <!-- Header -->
+    <div class="text-center mb-14 reveal">
+      <p class="text-brand-accent font-semibold text-sm tracking-wide uppercase mb-4">
+        Calculadora de Ahorro con IA
+      </p>
+      <h2
+        id="roi-heading"
+        class="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-brand-primary mb-4"
+      >
+        ¿Cuánto tiempo y dinero pierde tu equipo en tareas repetitivas?
+      </h2>
+      <p class="text-brand-muted text-lg max-w-2xl mx-auto leading-relaxed">
+        Calcula una estimación del tiempo y coste operativo que podrías liberar automatizando
+        la entrada de datos, el análisis documental y los flujos manuales de tu negocio.
+      </p>
+    </div>
+
+    <!-- Interactive Grid -->
+    <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+      <!-- Sliders Column (7 cols) -->
+      <div class="lg:col-span-7 bg-white rounded-2xl p-6 lg:p-8 shadow-card border border-brand-surface reveal flex flex-col justify-between">
+        <div class="space-y-8">
+          <!-- Slider 1: Horas por semana -->
+          <div>
+            <div class="flex items-center justify-between gap-4 mb-2">
+              <label for="input-hours" class="text-sm font-semibold text-brand-primary">
+                Horas semanales dedicadas a tareas repetitivas por persona
+              </label>
+              <span id="val-hours" class="font-display font-bold text-lg text-brand-accent min-w-[5rem] text-right">
+                {ROI_LIMITS.HOURS_PER_WEEK.default} h/sem
+              </span>
+            </div>
+            <p class="text-xs text-brand-muted mb-3">
+              Copiar datos en hojas de cálculo, archivar facturas, buscar cláusulas en PDFs o emails recurrentes.
+            </p>
+            <input
+              type="range"
+              id="input-hours"
+              min={ROI_LIMITS.HOURS_PER_WEEK.min}
+              max={ROI_LIMITS.HOURS_PER_WEEK.max}
+              step={ROI_LIMITS.HOURS_PER_WEEK.step}
+              value={ROI_LIMITS.HOURS_PER_WEEK.default}
+              aria-valuemin={ROI_LIMITS.HOURS_PER_WEEK.min}
+              aria-valuemax={ROI_LIMITS.HOURS_PER_WEEK.max}
+              aria-valuenow={ROI_LIMITS.HOURS_PER_WEEK.default}
+              aria-label="Horas semanales dedicadas a tareas repetitivas"
+              class="w-full h-2.5 bg-brand-surface rounded-lg appearance-none cursor-pointer accent-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/40"
+            />
+            <div class="flex justify-between text-[11px] text-brand-muted font-medium mt-1">
+              <span>{ROI_LIMITS.HOURS_PER_WEEK.min}h</span>
+              <span>15h</span>
+              <span>{ROI_LIMITS.HOURS_PER_WEEK.max}h</span>
+            </div>
+          </div>
+
+          <!-- Slider 2: Coste medio por hora -->
+          <div>
+            <div class="flex items-center justify-between gap-4 mb-2">
+              <label for="input-cost" class="text-sm font-semibold text-brand-primary">
+                Coste medio por hora (€)
+              </label>
+              <span id="val-cost" class="font-display font-bold text-lg text-brand-accent min-w-[5rem] text-right">
+                {ROI_LIMITS.HOURLY_COST.default} €/h
+              </span>
+            </div>
+            <p class="text-xs text-brand-muted mb-3">
+              Estimación del coste laboral por hora (sueldo bruto + cotizaciones o tarifa media de autónomo).
+            </p>
+            <input
+              type="range"
+              id="input-cost"
+              min={ROI_LIMITS.HOURLY_COST.min}
+              max={ROI_LIMITS.HOURLY_COST.max}
+              step={ROI_LIMITS.HOURLY_COST.step}
+              value={ROI_LIMITS.HOURLY_COST.default}
+              aria-valuemin={ROI_LIMITS.HOURLY_COST.min}
+              aria-valuemax={ROI_LIMITS.HOURLY_COST.max}
+              aria-valuenow={ROI_LIMITS.HOURLY_COST.default}
+              aria-label="Coste medio por hora en euros"
+              class="w-full h-2.5 bg-brand-surface rounded-lg appearance-none cursor-pointer accent-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/40"
+            />
+            <div class="flex justify-between text-[11px] text-brand-muted font-medium mt-1">
+              <span>{ROI_LIMITS.HOURLY_COST.min}€</span>
+              <span>35€</span>
+              <span>{ROI_LIMITS.HOURLY_COST.max}€</span>
+            </div>
+          </div>
+
+          <!-- Slider 3: Tamaño del equipo -->
+          <div>
+            <div class="flex items-center justify-between gap-4 mb-2">
+              <label for="input-team" class="text-sm font-semibold text-brand-primary">
+                Personas en el equipo afectadas
+              </label>
+              <span id="val-team" class="font-display font-bold text-lg text-brand-accent min-w-[5rem] text-right">
+                {ROI_LIMITS.TEAM_SIZE.default} personas
+              </span>
+            </div>
+            <p class="text-xs text-brand-muted mb-3">
+              Número de profesionales o empleados que dedican parte de su tiempo a estos procesos.
+            </p>
+            <input
+              type="range"
+              id="input-team"
+              min={ROI_LIMITS.TEAM_SIZE.min}
+              max={ROI_LIMITS.TEAM_SIZE.max}
+              step={ROI_LIMITS.TEAM_SIZE.step}
+              value={ROI_LIMITS.TEAM_SIZE.default}
+              aria-valuemin={ROI_LIMITS.TEAM_SIZE.min}
+              aria-valuemax={ROI_LIMITS.TEAM_SIZE.max}
+              aria-valuenow={ROI_LIMITS.TEAM_SIZE.default}
+              aria-label="Número de personas en el equipo"
+              class="w-full h-2.5 bg-brand-surface rounded-lg appearance-none cursor-pointer accent-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/40"
+            />
+            <div class="flex justify-between text-[11px] text-brand-muted font-medium mt-1">
+              <span>1 pers.</span>
+              <span>8 pers.</span>
+              <span>{ROI_LIMITS.TEAM_SIZE.max} pers.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6 mt-6 border-t border-brand-surface text-xs text-brand-muted">
+          💡 Desliza los controles para actualizar la estimación personalizada en tiempo real.
+        </div>
+      </div>
+
+      <!-- Results Column (5 cols) -->
+      <div
+        class="lg:col-span-5 bg-brand-primary text-white rounded-2xl p-6 lg:p-8 shadow-float flex flex-col justify-between reveal reveal-delay-2"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-6">
+            <span class="text-xs uppercase font-semibold text-brand-accent tracking-wider">
+              Diagnóstico Estimado
+            </span>
+            <span class="text-[11px] text-white/50 bg-white/10 px-2 py-0.5 rounded-full">
+              Tasa ~65% IA
+            </span>
+          </div>
+
+          <h3 class="font-display text-2xl font-bold text-white mb-6">
+            Tu potencial de ahorro
+          </h3>
+
+          <!-- Card Horas -->
+          <div class="bg-white/10 rounded-xl p-4 border border-white/10 mb-4 backdrop-blur-sm">
+            <span class="text-xs text-white/70 block mb-1">
+              Tiempo recuperado estimado
+            </span>
+            <span id="out-hours" class="font-display text-3xl lg:text-4xl font-bold text-white block">
+              {initialResult.monthlyHoursSaved} horas/mes
+            </span>
+            <span class="text-xs text-white/60 block mt-1">
+              Equivalente a más de {(initialResult.monthlyHoursSaved / 8).toFixed(1)} jornadas laborales al mes.
+            </span>
+          </div>
+
+          <!-- Card Dinero -->
+          <div class="bg-brand-accent/20 rounded-xl p-4 border border-brand-accent/40 mb-6 backdrop-blur-sm">
+            <span class="text-xs text-brand-accent block mb-1 font-semibold">
+              Ahorro económico anual estimado
+            </span>
+            <span id="out-money" class="font-display text-3xl lg:text-4xl font-bold text-brand-accent block">
+              {formatNumber(initialResult.annualSavings)} €/año
+            </span>
+            <span class="text-xs text-white/70 block mt-1">
+              Ahorro directo en coste operativo aprovechable en tareas comerciales.
+            </span>
+          </div>
+
+          <!-- Diagnóstico Dinámico -->
+          <div class="mb-6 p-4 bg-white/5 rounded-xl border border-white/10">
+            <span class="text-[11px] text-white/50 uppercase tracking-wider font-semibold block mb-1">
+              Solución recomendada
+            </span>
+            <p id="out-diagnosis" class="text-sm font-semibold text-white">
+              {initialResult.diagnosis}
+            </p>
+          </div>
+        </div>
+
+        <!-- CTA WhatsApp Button -->
+        <div>
+          <a
+            id="roi-cta"
+            href={initialWhatsAppUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-phone={whatsappNumber}
+            class="w-full inline-flex items-center justify-center gap-2 bg-brand-accent hover:bg-brand-accent-dark text-white font-semibold py-4 px-6 rounded-xl transition-all duration-200 shadow-sm hover:shadow-float text-sm text-center leading-snug group"
+          >
+            <span id="cta-text">
+              Quiero ahorrar {initialResult.monthlyHoursSaved}h al mes → Hablar por WhatsApp
+            </span>
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 18 18"
+              fill="none"
+              aria-hidden="true"
+              class="transition-transform group-hover:translate-x-0.5 flex-shrink-0"
+            >
+              <path
+                d="M4 9h10M10 5l4 4-4 4"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+          <p class="text-[11px] text-white/50 text-center mt-2.5">
+            Sin compromiso · Conversación directa con Javi Piazza
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Legal & Commercial Disclaimer -->
+    <div class="mt-10 text-center max-w-3xl mx-auto reveal">
+      <p class="text-xs text-brand-muted leading-relaxed">
+        * Cálculo orientativo basado en una tasa de automatización estimada del 65% sobre tareas manuales repetitivas.
+        Cada negocio presenta particularidades que se analizan en una sesión de diagnóstico sin compromiso.
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { calculateRoi, buildWhatsAppUrl, formatNumber } from '../lib/roi';
+
+  const hoursInput = document.getElementById('input-hours') as HTMLInputElement | null;
+  const costInput = document.getElementById('input-cost') as HTMLInputElement | null;
+  const teamInput = document.getElementById('input-team') as HTMLInputElement | null;
+
+  const valHours = document.getElementById('val-hours');
+  const valCost = document.getElementById('val-cost');
+  const valTeam = document.getElementById('val-team');
+
+  const outHours = document.getElementById('out-hours');
+  const outMoney = document.getElementById('out-money');
+  const outDiagnosis = document.getElementById('out-diagnosis');
+  const roiCta = document.getElementById('roi-cta') as HTMLAnchorElement | null;
+  const ctaText = document.getElementById('cta-text');
+
+  const phoneNumber = roiCta?.getAttribute('data-phone') || '34600000000';
+
+  function update() {
+    if (!hoursInput || !costInput || !teamInput) return;
+
+    const hours = parseFloat(hoursInput.value);
+    const cost = parseFloat(costInput.value);
+    const team = parseFloat(teamInput.value);
+
+    // Update slider indicators and accessible values
+    if (valHours) valHours.textContent = `${hours} h/sem`;
+    hoursInput.setAttribute('aria-valuenow', String(hours));
+
+    if (valCost) valCost.textContent = `${cost} €/h`;
+    costInput.setAttribute('aria-valuenow', String(cost));
+
+    if (valTeam) valTeam.textContent = team === 1 ? '1 persona' : `${team} personas`;
+    teamInput.setAttribute('aria-valuenow', String(team));
+
+    // Pure business calculation
+    const result = calculateRoi({
+      hoursPerWeek: hours,
+      hourlyCost: cost,
+      teamSize: team,
+    });
+
+    if (outHours) outHours.textContent = `${result.monthlyHoursSaved} horas/mes`;
+    if (outMoney) outMoney.textContent = `${formatNumber(result.annualSavings)} €/año`;
+    if (outDiagnosis) outDiagnosis.textContent = result.diagnosis;
+
+    if (ctaText) {
+      ctaText.textContent = `Quiero ahorrar ${result.monthlyHoursSaved}h al mes → Hablar por WhatsApp`;
+    }
+
+    if (roiCta) {
+      roiCta.href = buildWhatsAppUrl(phoneNumber, result.whatsappMessage);
+    }
+  }
+
+  hoursInput?.addEventListener('input', update);
+  costInput?.addEventListener('input', update);
+  teamInput?.addEventListener('input', update);
+</script>
