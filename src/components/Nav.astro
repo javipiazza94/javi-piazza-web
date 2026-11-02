@@ -26,12 +26,12 @@ const links = [
     </a>
 
     <!-- Desktop links -->
-    <ul class="hidden md:flex items-center gap-5 lg:gap-8" role="list">
+    <ul class="hidden md:flex items-center gap-4 lg:gap-7 xl:gap-8" role="list">
       {links.map(({ href, label }) => (
         <li>
           <a
             href={href}
-            class="text-[15px] font-medium text-brand-text hover:text-brand-accent transition-colors duration-200 relative group"
+            class="text-[15px] font-medium text-brand-text hover:text-brand-accent transition-colors duration-200 relative group whitespace-nowrap"
           >
             {label}
             <span class="absolute -bottom-0.5 left-0 right-0 h-0.5 bg-brand-accent scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left rounded-full"></span>
