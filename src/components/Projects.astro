@@ -30,7 +30,7 @@ const projects: Project[] = [
     categoryLabel: 'Inteligencia Artificial',
     badge: 'Proyecto propio · Demo disponible',
     problem: 'Despachos, asesorías y PYMEs invierten horas localizando cláusulas, condiciones y normativas entre decenas de contratos y expedientes en PDF.',
-    solution: 'Sistema RAG con base vectorial local y modelos abiertos. Búsqueda semántica instantánea, extracción estructurada y privacidad completa sin enviar datos confidenciales a terceros.',
+    solution: 'Asistente inteligente con consulta privada sobre tus propios documentos. Encuentra respuestas y citas directas al párrafo exacto en segundos, con total confidencialidad sin enviar datos a servidores externos.',
     stack: ['Python', 'FastAPI', 'pgvector', 'Ollama'],
     demoMessage: 'Hola Javi, me interesa ver una demo en directo del Asistente Documental RAG y saber cómo adaptarlo a los documentos de mi negocio.',
   },
@@ -63,7 +63,7 @@ const projects: Project[] = [
     categoryLabel: 'Automatización & Datos',
     badge: 'Proyecto propio · Demo disponible',
     problem: 'Jornadas completas dedicadas a la búsqueda manual de empresas y contactos cualificados en directorios públicos y registros de actividad.',
-    solution: 'Pipeline automatizado para extracción, normalización y cualificación de oportunidades comerciales, con panel de revisión supervisada (human-in-the-loop) antes de cualquier acción.',
+    solution: 'Pipeline automatizado para extracción, normalización y cualificación de oportunidades comerciales, con panel de revisión supervisada antes de cualquier acción.',
     stack: ['Playwright', 'Python', 'SQLite', 'Scraping'],
     demoMessage: 'Hola Javi, me interesa conocer el Motor de Prospección B2B Automatizada para captar clientes en mi sector.',
   },
@@ -125,9 +125,8 @@ const projects: Project[] = [
     <div
       id="projects-grid"
       role="tabpanel"
-      tabindex="0"
       aria-labelledby="tab-all"
-      class="grid md:grid-cols-2 gap-8 focus:outline-none"
+      class="grid md:grid-cols-2 gap-8"
     >
       {projects.map((project, idx) => (
         <article
@@ -136,7 +135,7 @@ const projects: Project[] = [
         >
           <div>
             <!-- Top Badges -->
-            <div class="flex items-center justify-between gap-3 mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-brand-surface text-brand-primary">
                 <span class="w-1.5 h-1.5 rounded-full bg-brand-accent" aria-hidden="true"></span>
                 {project.badge}
