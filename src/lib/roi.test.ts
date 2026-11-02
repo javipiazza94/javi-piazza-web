@@ -47,9 +47,22 @@ describe('ROI Calculator - calculateRoi', () => {
     expect(result.teamSize).toBe(2);
     expect(result.monthlyHoursSaved).toBe(56);
     expect(result.annualSavings).toBe(16800);
-    expect(result.diagnosis).toBeTruthy();
+    expect(result.workdaysSaved).toBe(7);
+    expect(result.diagnosis).toBe('Automatización de Facturas & Flujos de Trabajo');
     expect(result.whatsappMessage).toContain('56');
     expect(result.whatsappMessage).toContain('16.800');
+  });
+
+  it('should calculate workdaysSaved with one decimal precision', () => {
+    // 2h * 1 person * 4.33 * 0.65 = 5.629 -> 6h/month
+    // 6 / 8 = 0.75 -> 0.8 workdays
+    const result = calculateRoi({
+      hoursPerWeek: 2,
+      hourlyCost: 20,
+      teamSize: 1,
+    });
+    expect(result.monthlyHoursSaved).toBe(6);
+    expect(result.workdaysSaved).toBe(0.8);
   });
 
   it('should clamp input values that exceed lower or upper boundaries', () => {
@@ -93,6 +106,18 @@ describe('ROI Calculator - WhatsApp URL and message generation', () => {
     expect(msg).toContain('56h al mes');
     expect(msg).toContain('16.800 €');
     expect(msg).toContain('2 personas');
+  });
+
+  it('should format singular team size as "1 persona" in whatsapp message', () => {
+    const msg = buildWhatsAppMessage({
+      monthlyHoursSaved: 12,
+      annualSavings: 3600,
+      teamSize: 1,
+      hoursPerWeek: 4,
+    });
+
+    expect(msg).toContain('1 persona');
+    expect(msg).not.toContain('1 personas');
   });
 
   it('should build a valid wa.me URL with encoded query string', () => {

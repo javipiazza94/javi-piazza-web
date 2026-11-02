@@ -32,6 +32,7 @@ export interface RoiResult {
   teamSize: number;
   monthlyHoursSaved: number;
   annualSavings: number;
+  workdaysSaved: number;
   diagnosis: string;
   whatsappMessage: string;
 }
@@ -122,6 +123,9 @@ export function calculateRoi(input: Partial<RoiInput>): RoiResult {
   const rawMonthlyHours = hoursPerWeek * teamSize * WEEKS_PER_MONTH * AUTOMATION_RATE;
   const monthlyHoursSaved = Math.round(rawMonthlyHours);
 
+  // Equivalent workdays saved (8h workday), rounded to 1 decimal place
+  const workdaysSaved = Math.round((monthlyHoursSaved / 8) * 10) / 10;
+
   // Annual savings in Euros
   const rawAnnualSavings = monthlyHoursSaved * hourlyCost * MONTHS_PER_YEAR;
   const annualSavings = Math.round(rawAnnualSavings);
@@ -141,6 +145,7 @@ export function calculateRoi(input: Partial<RoiInput>): RoiResult {
     teamSize,
     monthlyHoursSaved,
     annualSavings,
+    workdaysSaved,
     diagnosis,
     whatsappMessage,
   };
