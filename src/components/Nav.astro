@@ -26,7 +26,7 @@ const links = [
     </a>
 
     <!-- Desktop links -->
-    <ul class="hidden md:flex items-center gap-4 lg:gap-7 xl:gap-8" role="list">
+    <ul class="hidden lg:flex items-center gap-6 xl:gap-8" role="list">
       {links.map(({ href, label }) => (
         <li>
           <a
@@ -43,7 +43,7 @@ const links = [
     <!-- Desktop CTA -->
     <a
       href="#contacto"
-      class="hidden md:inline-flex items-center gap-2 bg-brand-accent hover:bg-brand-accent-dark text-white font-semibold text-sm px-5 py-2.5 rounded-lg transition-colors duration-200 shadow-sm"
+      class="hidden lg:inline-flex items-center gap-2 bg-brand-accent hover:bg-brand-accent-dark text-white font-semibold text-sm px-5 py-2.5 rounded-lg transition-colors duration-200 shadow-sm"
     >
       Hablemos
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -54,7 +54,7 @@ const links = [
     <!-- Mobile hamburger -->
     <button
       id="menu-btn"
-      class="md:hidden p-2 rounded-lg text-brand-primary hover:bg-brand-surface transition-colors"
+      class="lg:hidden p-2 rounded-lg text-brand-primary hover:bg-brand-surface transition-colors"
       aria-label="Abrir menú"
       aria-expanded="false"
       aria-controls="mobile-menu"
@@ -71,7 +71,7 @@ const links = [
   <!-- Mobile menu -->
   <div
     id="mobile-menu"
-    class="hidden md:hidden bg-white border-t border-brand-surface shadow-lg"
+    class="hidden lg:hidden bg-white border-t border-brand-surface shadow-lg"
     role="menu"
   >
     <ul class="max-w-6xl mx-auto px-6 py-4 flex flex-col gap-1" role="list">
