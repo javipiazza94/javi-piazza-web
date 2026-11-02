@@ -1,0 +1,84 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+---
+
+<Layout
+  title="Aviso Legal — Javi Piazza | Soluciones Digitales"
+  description="Información legal, condiciones de uso y propiedad intelectual del sitio web javipiazza.com conforme a la LSSI-CE."
+>
+  <Nav />
+  <main class="pt-28 pb-20 bg-brand-bg min-h-screen">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="mb-10">
+        <a href="/" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-accent hover:text-brand-accent-dark transition-colors mb-4">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M10 12L6 8l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Volver al inicio
+        </a>
+        <h1 class="font-display text-3xl md:text-4xl font-bold text-brand-primary mb-3">
+          Aviso Legal
+        </h1>
+        <p class="text-sm text-brand-muted">
+          En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y Comercio Electrónico (LSSI-CE).
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-8 md:p-10 shadow-card border border-brand-surface space-y-8 text-brand-text leading-relaxed text-sm md:text-base">
+        <section>
+          <h2 class="font-display text-xl font-bold text-brand-primary mb-3">1. Datos Identificativos</h2>
+          <ul class="list-disc pl-5 space-y-1.5 text-brand-muted">
+            <li><strong class="text-brand-text">Titular del sitio web:</strong> Javier Piazza</li>
+            <li><strong class="text-brand-text">Nombre comercial:</strong> Javi Piazza Soluciones Digitales</li>
+            <li><strong class="text-brand-text">Actividad profesional:</strong> Consultoría de sistemas, desarrollo de software e inteligencia artificial para empresas y profesionales.</li>
+            <li><strong class="text-brand-text">Domicilio / Ubicación:</strong> Sevilla, España</li>
+            <li><strong class="text-brand-text">Correo electrónico:</strong> <a href="mailto:javipiazza94@gmail.com" class="text-brand-accent hover:underline">javipiazza94@gmail.com</a></li>
+            <li><strong class="text-brand-text">Sitio web:</strong> <a href="https://javipiazza.com" class="text-brand-accent hover:underline">javipiazza.com</a></li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="font-display text-xl font-bold text-brand-primary mb-3">2. Condiciones Generales de Uso</h2>
+          <p class="text-brand-muted mb-3">
+            El acceso y utilización de este sitio web atribuye la condición de usuario, implicando la aceptación plena y sin reservas de las disposiciones incluidas en este Aviso Legal en el momento en que se accede al sitio web.
+          </p>
+          <p class="text-brand-muted">
+            El usuario se compromete a hacer un uso adecuado de los contenidos y servicios ofrecidos, absteniéndose de incurrir en actividades ilícitas, ilegales o contrarias a la buena fe y al orden público.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display text-xl font-bold text-brand-primary mb-3">3. Propiedad Intelectual e Industrial</h2>
+          <p class="text-brand-muted mb-3">
+            Todos los contenidos de este sitio web, incluyendo a título enunciativo pero no limitativo, textos, códigos fuente, diseños gráficos, marcas, logotipos, imágenes e iconos, son titularidad de Javier Piazza o de terceros que han autorizado su uso, estando protegidos por la legislación española e internacional sobre propiedad intelectual e industrial.
+          </p>
+          <p class="text-brand-muted">
+            Queda prohibida la reproducción, distribución, comunicación pública o transformación total o parcial de los contenidos sin la previa autorización expresa y por escrito del titular.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display text-xl font-bold text-brand-primary mb-3">4. Exclusión de Responsabilidad y Estimaciones</h2>
+          <p class="text-brand-muted mb-3">
+            El titular no garantiza la inexistencia de interrupciones o errores en el acceso a la web o a su contenido, aunque adoptará las medidas oportunas para evitarlos o subsanarlos a la mayor brevedad.
+          </p>
+          <p class="text-brand-muted">
+            <strong class="text-brand-text">Herramientas de cálculo (ROI con IA):</strong> Los cálculos y cifras mostrados en la calculadora interactiva tienen un carácter meramente orientativo e ilustrativo. No constituyen una oferta contractual vinculante ni una garantía de resultados comerciales específicos, los cuales se determinarán mediante propuesta técnica y presupuesto individualizado.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display text-xl font-bold text-brand-primary mb-3">5. Legislación Aplicable y Jurisdicción</h2>
+          <p class="text-brand-muted">
+            Para la resolución de todas las controversias o cuestiones relacionadas con el presente sitio web o de las actividades en él desarrolladas, será de aplicación la legislación española, siendo competentes para la resolución de todos los conflictos derivados los Juzgados y Tribunales de la ciudad de Sevilla.
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <Footer />
+  <WhatsAppButton />
+</Layout>

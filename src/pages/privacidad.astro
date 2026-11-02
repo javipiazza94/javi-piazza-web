@@ -1,0 +1,105 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+---
+
+<Layout
+  title="Política de Privacidad — Javi Piazza | Soluciones Digitales"
+  description="Política de privacidad y protección de datos personales de Javi Piazza Soluciones Digitales conforme al RGPD y LOPD-GDD."
+>
+  <Nav />
+  <main class="pt-28 pb-20 bg-brand-bg min-h-screen">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="mb-10">
+        <a href="/" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-accent hover:text-brand-accent-dark transition-colors mb-4">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M10 12L6 8l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Volver al inicio
+        </a>
+        <h1 class="font-display text-3xl md:text-4xl font-bold text-brand-primary mb-3">
+          Política de Privacidad
+        </h1>
+        <p class="text-sm text-brand-muted">
+          Última actualización: Noviembre de 2026 · Conforme al RGPD (UE 2016/679) y LOPD-GDD (Ley Orgánica 3/2018)
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-8 md:p-10 shadow-card border border-brand-surface space-y-8 text-brand-text leading-relaxed text-sm md:text-base">
+        <section>
+          <h2 class="font-display text-xl font-bold text-brand-primary mb-3">1. Responsable del Tratamiento</h2>
+          <ul class="list-disc pl-5 space-y-1.5 text-brand-muted">
+            <li><strong class="text-brand-text">Identidad:</strong> Javier Piazza (Javi Piazza Soluciones Digitales)</li>
+            <li><strong class="text-brand-text">Actividad:</strong> Consultoría tecnológica, desarrollo de software e inteligencia artificial para empresas y profesionales.</li>
+            <li><strong class="text-brand-text">Ubicación:</strong> Sevilla, España</li>
+            <li><strong class="text-brand-text">Email de contacto y ejercicio de derechos:</strong> <a href="mailto:javipiazza94@gmail.com" class="text-brand-accent hover:underline">javipiazza94@gmail.com</a></li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="font-display text-xl font-bold text-brand-primary mb-3">2. Datos que se Recopilan y Finalidad</h2>
+          <p class="text-brand-muted mb-3">
+            A través del sitio web se recopilan exclusivamente los datos mínimos necesarios proporcionados voluntariamente por el usuario:
+          </p>
+          <ul class="list-disc pl-5 space-y-2 text-brand-muted">
+            <li>
+              <strong class="text-brand-text">Formulario de contacto:</strong> Nombre, dirección de correo electrónico, teléfono (opcional) y mensaje descriptivo de la consulta. La finalidad es atender solicitudes de presupuesto, asesoramiento y consultas profesionales.
+            </li>
+            <li>
+              <strong class="text-brand-text">Canal de WhatsApp y correo directo:</strong> Datos facilitados en la conversación para la gestión de la relación precontractual o contractual.
+            </li>
+            <li>
+              <strong class="text-brand-text">Calculadora de ROI con IA:</strong> Es una herramienta informativa que se ejecuta localmente en su navegador. No almacena datos personales ni cookies en servidores, salvo que decida enviar el mensaje resultante a través de WhatsApp.
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="font-display text-xl font-bold text-brand-primary mb-3">3. Base Legal del Tratamiento</h2>
+          <p class="text-brand-muted">
+            La base legal para el tratamiento de sus datos es el <strong class="text-brand-text">consentimiento explícito</strong> del interesado al remitir el formulario de contacto o iniciar una conversación, así como la aplicación de medidas precontractuales o contractuales a petición del mismo (Art. 6.1.a y 6.1.b del RGPD).
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display text-xl font-bold text-brand-primary mb-3">4. Conservación de los Datos</h2>
+          <p class="text-brand-muted">
+            Los datos personales se conservarán mientras se mantenga la relación comercial o durante el tiempo estrictamente necesario para cumplir con las obligaciones legales aplicables y responder a las responsabilidades derivadas del servicio.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display text-xl font-bold text-brand-primary mb-3">5. Destinatarios y Encargados de Tratamiento</h2>
+          <p class="text-brand-muted mb-3">
+            Sus datos no se cederán a terceros ajenos, salvo obligación legal expresa. Para la prestación técnica de servicios se cuenta con proveedores que garantizan el cumplimiento normativo:
+          </p>
+          <ul class="list-disc pl-5 space-y-1.5 text-brand-muted">
+            <li><strong class="text-brand-text">Formspree Inc.:</strong> Proveedor de gestión y transmisión de formularios (cumplimiento RGPD y cláusulas contractuales tipo).</li>
+            <li><strong class="text-brand-text">Vercel Inc.:</strong> Infraestructura y alojamiento web.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="font-display text-xl font-bold text-brand-primary mb-3">6. Derechos del Usuario</h2>
+          <p class="text-brand-muted mb-3">
+            Puede ejercer en cualquier momento sus derechos de:
+          </p>
+          <ul class="list-disc pl-5 space-y-1 text-brand-muted">
+            <li>Acceso a sus datos personales.</li>
+            <li>Rectificación de datos inexactos.</li>
+            <li>Supresión ("derecho al olvido") cuando ya no sean necesarios.</li>
+            <li>Limitación u oposición al tratamiento.</li>
+            <li>Portabilidad de los datos.</li>
+          </ul>
+          <p class="text-brand-muted mt-3">
+            Para ejercer estos derechos, basta con enviar una solicitud por escrito acreditando su identidad a <a href="mailto:javipiazza94@gmail.com" class="text-brand-accent hover:underline">javipiazza94@gmail.com</a>. Asimismo, tiene derecho a presentar una reclamación ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer" class="text-brand-accent hover:underline">www.aepd.es</a>).
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <Footer />
+  <WhatsAppButton />
+</Layout>
