@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import {
   clamp,
   calculateRoi,
+  formatWorkdays,
   buildWhatsAppMessage,
   buildWhatsAppUrl,
   ROI_LIMITS,
@@ -132,5 +133,20 @@ describe('ROI Calculator - WhatsApp URL and message generation', () => {
 
     const fallbackUrl = buildWhatsAppUrl('', 'Test');
     expect(fallbackUrl.startsWith('https://wa.me/34600000000?text=')).toBe(true);
+  });
+});
+
+describe('ROI Calculator - formatWorkdays (es-ES locale & grammar)', () => {
+  it('should format decimal values with comma and plural agreement', () => {
+    expect(formatWorkdays(0.8)).toBe('0,8 jornadas completas');
+    expect(formatWorkdays(12.5)).toBe('12,5 jornadas completas');
+  });
+
+  it('should format singular integer as "1 jornada completa"', () => {
+    expect(formatWorkdays(1)).toBe('1 jornada completa');
+  });
+
+  it('should format plural integers with plural agreement', () => {
+    expect(formatWorkdays(7)).toBe('7 jornadas completas');
   });
 });

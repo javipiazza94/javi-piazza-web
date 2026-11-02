@@ -74,6 +74,23 @@ export function formatNumber(val: number): string {
 }
 
 /**
+ * Formats workdays count in Spanish (es-ES) with comma decimal and grammatical singular/plural agreement.
+ * Examples:
+ *   formatWorkdays(0.8)  => "0,8 jornadas completas"
+ *   formatWorkdays(1)    => "1 jornada completa"
+ *   formatWorkdays(7)    => "7 jornadas completas"
+ *   formatWorkdays(12.5) => "12,5 jornadas completas"
+ */
+export function formatWorkdays(n: number): string {
+  const formattedNumber = new Intl.NumberFormat('es-ES', {
+    maximumFractionDigits: 1,
+    minimumFractionDigits: 0,
+  }).format(n);
+  const noun = n === 1 ? 'jornada completa' : 'jornadas completas';
+  return `${formattedNumber} ${noun}`;
+}
+
+/**
  * Constructs a clean, safe WhatsApp pre-filled message text.
  */
 export function buildWhatsAppMessage(params: {

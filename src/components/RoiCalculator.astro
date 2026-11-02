@@ -2,6 +2,7 @@
 import {
   ROI_LIMITS,
   calculateRoi,
+  formatWorkdays,
   buildWhatsAppUrl,
   formatNumber,
 } from '../lib/roi';
@@ -179,7 +180,7 @@ const initialWhatsAppUrl = buildWhatsAppUrl(whatsappNumber, initialResult.whatsa
               {initialResult.monthlyHoursSaved} horas/mes
             </span>
             <span class="text-xs text-white/60 block mt-1">
-              ≈ <span id="out-workdays">{initialResult.workdaysSaved}</span> jornadas completas de trabajo al mes.
+              ≈ <span id="out-workdays">{formatWorkdays(initialResult.workdaysSaved)}</span> de trabajo al mes.
             </span>
           </div>
 
@@ -255,7 +256,7 @@ const initialWhatsAppUrl = buildWhatsAppUrl(whatsappNumber, initialResult.whatsa
 </section>
 
 <script>
-  import { calculateRoi, buildWhatsAppUrl, formatNumber } from '../lib/roi';
+  import { calculateRoi, formatWorkdays, buildWhatsAppUrl, formatNumber } from '../lib/roi';
 
   const hoursInput = document.getElementById('input-hours') as HTMLInputElement | null;
   const costInput = document.getElementById('input-cost') as HTMLInputElement | null;
@@ -299,7 +300,7 @@ const initialWhatsAppUrl = buildWhatsAppUrl(whatsappNumber, initialResult.whatsa
     });
 
     if (outHours) outHours.textContent = `${result.monthlyHoursSaved} horas/mes`;
-    if (outWorkdays) outWorkdays.textContent = String(result.workdaysSaved);
+    if (outWorkdays) outWorkdays.textContent = formatWorkdays(result.workdaysSaved);
     if (outMoney) outMoney.textContent = `${formatNumber(result.annualSavings)} €/año`;
     if (outDiagnosis) outDiagnosis.textContent = result.diagnosis;
 
