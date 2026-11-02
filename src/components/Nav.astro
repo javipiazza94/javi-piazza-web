@@ -1,5 +1,7 @@
 ---
 const links = [
+  { href: '#proyectos', label: 'Proyectos' },
+  { href: '#calculadora', label: 'Calculadora IA' },
   { href: '#servicios', label: 'Servicios' },
   { href: '#sobre-mi', label: 'Sobre mí' },
   { href: '#precios', label: 'Precios' },
@@ -24,7 +26,7 @@ const links = [
     </a>
 
     <!-- Desktop links -->
-    <ul class="hidden md:flex items-center gap-8" role="list">
+    <ul class="hidden md:flex items-center gap-5 lg:gap-8" role="list">
       {links.map(({ href, label }) => (
         <li>
           <a
