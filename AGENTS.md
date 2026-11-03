@@ -161,3 +161,8 @@ npx vercel --prod
 # Netlify
 npx netlify deploy --build --prod
 ```
+
+## Registro compartido (Claude Code y Gemini/Antigravity)
+- Al empezar: leer este fichero, `git log -15` y `git status` para saber qué hizo el otro agente.
+- Antes de dar una tarea por terminada: **commitear** con mensaje descriptivo en español (Conventional Commits); si no es obvio, añadir `Agente: Gemini` o `Co-Authored-By: Claude`. No dejar trabajo sin commitear.
+- No revertir ni rehacer cambios del otro agente sin avisar a Javi; si chocan, decide Javi.
