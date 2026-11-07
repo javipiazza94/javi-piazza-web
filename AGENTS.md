@@ -96,36 +96,15 @@ Todos respetan `prefers-reduced-motion` vía media query en `global.css`.
 
 ---
 
-## Agentes especializados para este proyecto
+## Agentes especializados
 
-### Cambios visuales / UI
-```
-Use the ui-ux-polisher agent to [mejorar estilos Tailwind / dark mode / animaciones]
-Use the frontend-developer agent to [fix de componentes Astro / layout / responsive]
-Use the ui-designer agent to [revisar consistencia visual antes de un cambio de paleta]
-```
-
-### Copy y contenido
-```
-Use the content-creator agent to [reescribir secciones / optimizar copy de servicios]
-```
-
-### Performance y SEO
-```
-Use the performance-benchmarker agent to [audit Lighthouse antes de deploy]
-Use the devops-automator agent to [configurar CI/CD / pipeline de deploy automático]
-```
-
-### Seguridad (siempre antes de cambios en el formulario)
-```
-Use the security-auditor agent to [revisar el formulario de contacto / inputs]
-```
-
-### Deploy e infraestructura
-```
-Use the devops-automator agent to [setup Vercel/Netlify / variables de entorno / dominio]
-Use the infrastructure-maintainer agent to [monitoreo post-deploy / alertas]
-```
+| Tarea | Agente |
+|-------|--------|
+| UI / Tailwind / animaciones | `ui-ux-polisher`, `frontend-developer` |
+| Copy y textos | `content-creator` |
+| Auditoría SEO / Lighthouse | `performance-benchmarker` |
+| Seguridad del formulario | `security-auditor` |
+| CI/CD y despliegue | `devops-automator` |
 
 ---
 
