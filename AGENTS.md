@@ -144,6 +144,6 @@ npx netlify deploy --build --prod
 ## Ramas y worktrees
 
 - `main` integra (estable) y `develop` es la rama de trabajo. Nunca commits directos a `main`; `develop` → `main` solo cuando Javi lo decide.
-- Cada agente (`claude`, `antigravity`, `hermes`, `javi`) trabaja en su worktree y subrama desde `develop`: `git worktree add ../.worktrees/<repo>/<agente>-<tarea> -b feat/<tarea> develop` (`<repo>` = nombre de esta carpeta).
+- Cada agente (`claude`, `antigravity`, `hermes`, `javi`) trabaja en su worktree y subrama desde `develop`: `../scripts/worktree-new.sh <repo> <agente> <tarea>` (`<repo>` = nombre de esta carpeta). Crea `../.worktrees/<repo>/<agente>-<tarea>` con la rama `feat/<tarea>`, enlaza `.env` (y `models/` en `ia-local`) e instala su propio entorno (`uv sync --frozen`, `pnpm install --frozen-lockfile` o `npm ci`). Cada worktree necesita su entorno: no compartir `.venv` ni `node_modules`; `data/` tampoco se comparte (estado mutable).
 - Se integra con merge a `develop`; al terminar, `git worktree remove` y borrar la subrama.
 - No hacer `git switch` en el checkout principal si otro agente puede estar activo. Cambios sin commitear ajenos: no tocarlos; `git add <archivos propios>`, nunca `git add -A`.
