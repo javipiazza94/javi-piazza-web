@@ -140,3 +140,10 @@ npx vercel --prod
 # Netlify
 npx netlify deploy --build --prod
 ```
+
+## Ramas y worktrees
+
+- `main` integra (estable) y `develop` es la rama de trabajo. Nunca commits directos a `main`; `develop` → `main` solo cuando Javi lo decide.
+- Cada agente (`claude`, `antigravity`, `hermes`, `javi`) trabaja en su worktree y subrama desde `develop`: `git worktree add ../.worktrees/<repo>/<agente>-<tarea> -b feat/<tarea> develop` (`<repo>` = nombre de esta carpeta).
+- Se integra con merge a `develop`; al terminar, `git worktree remove` y borrar la subrama.
+- No hacer `git switch` en el checkout principal si otro agente puede estar activo. Cambios sin commitear ajenos: no tocarlos; `git add <archivos propios>`, nunca `git add -A`.
