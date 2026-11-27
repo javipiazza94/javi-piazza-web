@@ -6,23 +6,39 @@ const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER ?? '34600000000';
 interface Project {
   id: string;
   title: string;
-  category: 'ai' | 'crm' | 'automation';
+  category: 'web' | 'ai' | 'crm' | 'automation';
   categoryLabel: string;
   badge: string;
   problem: string;
   solution: string;
   stack: string[];
   demoMessage: string;
+  liveUrl?: string;
+  liveLabel?: string;
 }
 
 const categories = [
   { id: 'all', label: 'Todos' },
+  { id: 'web', label: 'Diseño Web' },
   { id: 'ai', label: 'Inteligencia Artificial' },
   { id: 'crm', label: 'Gestión & CRM' },
   { id: 'automation', label: 'Automatización & Datos' },
 ] as const;
 
 const projects: Project[] = [
+  {
+    id: 'glory-nights-concerts',
+    title: 'Glory Nights Concerts — Web de Eventos & Cartelera',
+    category: 'web',
+    categoryLabel: 'Diseño Web',
+    badge: 'Proyecto propio · Web en producción',
+    problem: 'Promotoras culturales y negocios de eventos suelen depender de plantillas genéricas lentas que diluyen la identidad de marca y dificultan convertir visitas en reservas y suscriptores.',
+    solution: 'Web a medida de alto impacto visual para conciertos tributo a la luz de las velas: cartelera destacada, galería optimizada, reseñas de asistentes, preguntas frecuentes y captación de leads, con carga ultrarrápida y diseño 100% responsive.',
+    stack: ['Next.js', 'React', 'Tailwind CSS', 'Vercel'],
+    liveUrl: 'https://www.glorynightsconcerts.com',
+    liveLabel: 'Ver web en directo',
+    demoMessage: 'Hola Javi, he visto tu web de Glory Nights Concerts y me gustaría hablar para crear una web profesional para mi negocio.',
+  },
   {
     id: 'rag-docs',
     title: 'Asistente Documental RAG & Análisis Local',
@@ -89,7 +105,7 @@ const projects: Project[] = [
       </h2>
       <p class="text-brand-muted text-lg max-w-2xl mx-auto leading-relaxed">
         Soluciones desarrolladas como proyectos propios para resolver problemas comunes en pequeñas empresas:
-        gestión de documentos, control operativo, finanzas y automatización.
+        diseño web a medida, gestión de documentos, control operativo, finanzas y automatización.
       </p>
     </div>
 
@@ -182,14 +198,40 @@ const projects: Project[] = [
           </div>
 
           <!-- Bottom Action -->
-          <div class="pt-4 border-t border-brand-surface">
+          <div class="pt-4 border-t border-brand-surface flex flex-col sm:flex-row gap-2.5">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 inline-flex items-center justify-center gap-2 bg-brand-accent hover:bg-brand-accent/90 text-white font-semibold text-sm px-5 py-3 rounded-xl transition-all duration-200 shadow-sm hover:shadow-card group"
+              >
+                <span>{project.liveLabel ?? 'Ver web en directo'}</span>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                  class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                >
+                  <path
+                    d="M6 3h7v7M13 3L6 10"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            )}
             <a
               href={buildWhatsAppUrl(whatsappNumber, project.demoMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              class="w-full inline-flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-dark text-white font-semibold text-sm px-5 py-3 rounded-xl transition-all duration-200 shadow-sm hover:shadow-card group"
+              class={`${project.liveUrl ? 'flex-1' : 'w-full'} inline-flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-dark text-white font-semibold text-sm px-5 py-3 rounded-xl transition-all duration-200 shadow-sm hover:shadow-card group`}
             >
-              <span>Solicitar demo en directo</span>
+              <span>{project.liveUrl ? 'Quiero una web similar' : 'Solicitar demo en directo'}</span>
               <svg
                 width="16"
                 height="16"
