@@ -96,36 +96,15 @@ Todos respetan `prefers-reduced-motion` vía media query en `global.css`.
 
 ---
 
-## Agentes especializados para este proyecto
+## Agentes especializados
 
-### Cambios visuales / UI
-```
-Use the ui-ux-polisher agent to [mejorar estilos Tailwind / dark mode / animaciones]
-Use the frontend-developer agent to [fix de componentes Astro / layout / responsive]
-Use the ui-designer agent to [revisar consistencia visual antes de un cambio de paleta]
-```
-
-### Copy y contenido
-```
-Use the content-creator agent to [reescribir secciones / optimizar copy de servicios]
-```
-
-### Performance y SEO
-```
-Use the performance-benchmarker agent to [audit Lighthouse antes de deploy]
-Use the devops-automator agent to [configurar CI/CD / pipeline de deploy automático]
-```
-
-### Seguridad (siempre antes de cambios en el formulario)
-```
-Use the security-auditor agent to [revisar el formulario de contacto / inputs]
-```
-
-### Deploy e infraestructura
-```
-Use the devops-automator agent to [setup Vercel/Netlify / variables de entorno / dominio]
-Use the infrastructure-maintainer agent to [monitoreo post-deploy / alertas]
-```
+| Tarea | Agente |
+|-------|--------|
+| UI / Tailwind / animaciones | `ui-ux-polisher`, `frontend-developer` |
+| Copy y textos | `content-creator` |
+| Auditoría SEO / Lighthouse | `performance-benchmarker` |
+| Seguridad del formulario | `security-auditor` |
+| CI/CD y despliegue | `devops-automator` |
 
 ---
 
@@ -166,3 +145,10 @@ npx netlify deploy --build --prod
 - Al empezar: leer este fichero, `git log -15` y `git status` para saber qué hizo el otro agente.
 - Antes de dar una tarea por terminada: **commitear** con mensaje descriptivo en español (Conventional Commits); si no es obvio, añadir `Agente: Gemini` o `Co-Authored-By: Claude`. No dejar trabajo sin commitear.
 - No revertir ni rehacer cambios del otro agente sin avisar a Javi; si chocan, decide Javi.
+
+## Ramas y worktrees
+
+- `main` integra (estable) y `develop` es la rama de trabajo. Nunca commits directos a `main`; `develop` → `main` solo cuando Javi lo decide.
+- Cada agente (`claude`, `antigravity`, `hermes`, `javi`) trabaja en su worktree y subrama desde `develop`: `../scripts/worktree-new.sh <repo> <agente> <tarea>` (`<repo>` = nombre de esta carpeta). Crea `../.worktrees/<repo>/<agente>-<tarea>` con la rama `feat/<tarea>`, enlaza `.env` (y `models/` en `ia-local`) e instala su propio entorno (`uv sync --frozen`, `pnpm install --frozen-lockfile` o `npm ci`). Cada worktree necesita su entorno: no compartir `.venv` ni `node_modules`; `data/` tampoco se comparte (estado mutable).
+- Se integra con merge a `develop`; al terminar, `git worktree remove` y borrar la subrama.
+- No hacer `git switch` en el checkout principal si otro agente puede estar activo. Cambios sin commitear ajenos: no tocarlos; `git add <archivos propios>`, nunca `git add -A`.

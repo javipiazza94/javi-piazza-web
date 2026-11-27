@@ -1,0 +1,15 @@
+# Javi Piazza — Soluciones Digitales e IA Aplicada
+
+> Consultoría técnica, automatización de procesos con IA, agentes conversacionales y desarrollo web orientado a conversión y posicionamiento AEO (Answer Engine Optimization) en Sevilla y remoto (España).
+
+## Servicios principales
+- **Webs de alta conversión + Posicionamiento AEO**: Landing pages rápidas, datos estructurados Schema.org, `/llms.txt` y arquitectura legible por buscadores e IA.
+- **Diagnóstico Técnico & Automatización B2B (Audit-First)**: Auditoría de procesos en Marketing, Ventas, Operaciones y Administración con roadmap accionable.
+- **Agentes IA + WhatsApp + CRM a medida**: Atención, calificación de leads y reserva automática de citas integrada con el sistema interno de la empresa.
+- **Dashboards y Micro-aplicaciones internas**: Paneles de métricas en tiempo real y software a medida para pymes.
+
+## Ámbito geográfico
+- Sevilla y Andalucía (presencial) · Toda España (remoto).
+
+## Contacto
+- Web oficial: https://javipiazza.com
