@@ -15,6 +15,7 @@ interface Project {
   demoMessage: string;
   liveUrl?: string;
   liveLabel?: string;
+  ctaLabel?: string;
 }
 
 const categories = [
@@ -38,6 +39,20 @@ const projects: Project[] = [
     liveUrl: 'https://www.glorynightsconcerts.com',
     liveLabel: 'Ver web en directo',
     demoMessage: 'Hola Javi, he visto tu web de Glory Nights Concerts y me gustaría hablar para crear una web profesional para mi negocio.',
+  },
+  {
+    id: 'hermes-cockpit',
+    title: 'Hermes Cockpit: Agentes de IA en Local',
+    category: 'ai',
+    categoryLabel: 'Inteligencia Artificial',
+    badge: 'Proyecto propio · En uso',
+    problem: 'Usar varias herramientas de IA a la vez dispersa el trabajo y obliga a decidir en cada consulta qué datos pueden salir a internet.',
+    solution: 'Un panel que reúne agentes, modelos locales y automatizaciones en un portátil. Clasifica los datos antes de cada consulta y los de cliente no salen del equipo. La página lo explica con un mapa animado.',
+    stack: ['Python', 'FastAPI', 'Next.js', 'llama.cpp'],
+    liveUrl: '/hermes-cockpit',
+    liveLabel: 'Ver cómo funciona',
+    ctaLabel: 'Quiero algo similar',
+    demoMessage: 'Hola Javi, he visto Hermes Cockpit en tu web y me gustaría hablar de cómo usar IA en local en mi negocio.',
   },
   {
     id: 'rag-docs',
@@ -202,8 +217,8 @@ const projects: Project[] = [
             {project.liveUrl && (
               <a
                 href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                target={project.liveUrl.startsWith('/') ? undefined : '_blank'}
+                rel={project.liveUrl.startsWith('/') ? undefined : 'noopener noreferrer'}
                 class="flex-1 inline-flex items-center justify-center gap-2 bg-brand-accent hover:bg-brand-accent/90 text-white font-semibold text-sm px-5 py-3 rounded-xl transition-all duration-200 shadow-sm hover:shadow-card group"
               >
                 <span>{project.liveLabel ?? 'Ver web en directo'}</span>
@@ -231,7 +246,7 @@ const projects: Project[] = [
               rel="noopener noreferrer"
               class={`${project.liveUrl ? 'flex-1' : 'w-full'} inline-flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-dark text-white font-semibold text-sm px-5 py-3 rounded-xl transition-all duration-200 shadow-sm hover:shadow-card group`}
             >
-              <span>{project.liveUrl ? 'Quiero una web similar' : 'Solicitar demo en directo'}</span>
+              <span>{project.ctaLabel ?? (project.liveUrl ? 'Quiero una web similar' : 'Solicitar demo en directo')}</span>
               <svg
                 width="16"
                 height="16"

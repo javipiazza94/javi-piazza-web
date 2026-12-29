@@ -8,6 +8,9 @@
 - **Agentes IA + WhatsApp + CRM a medida**: Atención, calificación de leads y reserva automática de citas integrada con el sistema interno de la empresa.
 - **Dashboards y Micro-aplicaciones internas**: Paneles de métricas en tiempo real y software a medida para pymes.
 
+## Proyectos explicados
+- [Hermes Cockpit](https://javipiazza.com/hermes-cockpit): panel propio de agentes, modelos de IA locales y automatizaciones, con control de qué datos pueden salir del equipo.
+
 ## Ámbito geográfico
 - Sevilla y Andalucía (presencial) · Toda España (remoto).
 

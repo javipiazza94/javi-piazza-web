@@ -1,0 +1,162 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import '../styles/hermes-cockpit.css';
+
+const secciones = [
+  ['datos', 'Privacidad'],
+  ['agentes', 'Agentes'],
+  ['modelos', 'Modelos'],
+  ['bucle', 'Comprobación'],
+  ['horario', 'Automatización'],
+  ['memoria', 'Memoria'],
+  ['busqueda', 'Búsqueda'],
+  ['control', 'Permisos'],
+];
+---
+
+<Layout
+  title="Hermes Cockpit: agentes de IA en un portátil | Javi Piazza"
+  description="Explicación interactiva de Hermes Cockpit, el panel con el que Javi Piazza maneja agentes, modelos de IA locales y automatizaciones sin sacar del equipo los datos de cliente."
+  path="/hermes-cockpit"
+>
+  <Nav />
+  <main class="hc">
+    <header class="top"><div class="wrap">
+      <a href="/#proyectos" class="volver">Volver a proyectos</a>
+      <h1>Hermes Cockpit por dentro</h1>
+      <p>Es el panel que he construido para manejar mis agentes de IA, mis modelos y mis automatizaciones desde un portátil. Elige un recorrido y mira por dónde pasa.</p>
+    </div></header>
+
+    <div class="wrap herogrid">
+      <div id="rutas" class="chips" role="group" aria-label="Recorridos"></div>
+      <div>
+        <svg id="mapa" role="img" aria-label="Mapa de las piezas del Cockpit con el recorrido elegido en naranja"></svg>
+        <div class="parada" id="parada"></div>
+        <div class="ctl">
+          <button class="btn" id="m-play" type="button">Pausar</button>
+          <button class="btn quiet" id="m-prev" type="button">Anterior</button>
+          <button class="btn quiet" id="m-next" type="button">Siguiente</button>
+          <span class="soft small" id="m-n"></span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="indice" aria-label="Secciones de la página"><div class="wrap row">
+      {secciones.map(([id, t]) => <a href={`#${id}`}>{t}</a>)}
+    </div></nav>
+
+    <section id="datos"><div class="wrap">
+      <h2>El tipo de dato decide a dónde puede ir</h2>
+      <p>Antes de llamar a un modelo, el sistema clasifica el mensaje, el historial, los adjuntos y los documentos que haya encontrado. Se queda con la clase más delicada. Si no la reconoce, lo trata como dato de cliente.</p>
+      <div class="box">
+        <div class="chips" id="clases" role="group" aria-label="Clase de datos"></div>
+        <p id="clase-txt"></p>
+        <div class="dest" id="dest"></div>
+      </div>
+    </div></section>
+
+    <section id="agentes"><div class="wrap">
+      <h2>Cada tarea, al agente que toca</h2>
+      <p>Trabajo con Claude Code, Antigravity y Hermes, que es mi agente propio. Los tres comparten instrucciones y normas. Un encargo sencillo va a un modelo barato y uno difícil, a uno que razone más.</p>
+      <div class="box">
+        <div class="chips" id="tareas" role="group" aria-label="Tarea de ejemplo"></div>
+        <div id="carril" class="carril" aria-live="polite"></div>
+      </div>
+      <p>Las instrucciones para trabajos concretos se guardan como skills. Hay 45, desde revisar código hasta preparar un informe con datos del INE. Se escriben una vez y las usan todos los agentes.</p>
+    </div></section>
+
+    <section id="modelos"><div class="wrap">
+      <h2>Modelos grandes en una gráfica de 6 GB</h2>
+      <p>El equipo es un portátil con una RTX 4050. Los modelos de 24.000 a 35.000 millones de parámetros caben porque reparten el trabajo: una parte va en la gráfica y el resto se queda en la memoria del ordenador.</p>
+      <div class="box">
+        <div class="ctl"><button class="btn" id="carrera" type="button">Escribir 100 tokens a velocidad real</button></div>
+        <div class="bars" id="bars"></div>
+        <p class="small soft">Tokens por segundo, medidos en ese portátil. Un token es un trozo de palabra.</p>
+      </div>
+      <h3 class="sep">Un segundo motor que se enciende al pedirlo</h3>
+      <p>Los modelos se sirven con llama.cpp. Para algunos uso Strata, que va más rápido. Mientras nadie le pide nada, la gráfica queda libre.</p>
+      <div data-linea="strata"></div>
+      <div class="box">
+        <div class="ctl"><button class="btn" id="duelo" type="button">Lanzar la misma petición a los dos</button></div>
+        <div class="bars" id="duelo-b"></div>
+        <p class="small soft">Mismo modelo, un Qwen4 de 35.000 millones de parámetros, con un texto de entrada largo. Medido el 28 de diciembre de 2026.</p>
+      </div>
+    </div></section>
+
+    <section id="bucle"><div class="wrap">
+      <h2>El agente no se pone la nota</h2>
+      <p>Un agente puede decir que ha terminado sin que sea cierto. Por eso el Cockpit pasa las pruebas al acabar cada ronda. Si fallan, le devuelve el error y lo intenta otra vez.</p>
+      <div class="box">
+        <div class="chips" id="casos" role="group" aria-label="Caso"></div>
+        <div class="rondas" id="rondas"></div>
+        <p id="fin" class="alto3" aria-live="polite"></p>
+        <button class="btn" id="b-play" type="button">Repetir</button>
+      </div>
+    </div></section>
+
+    <section id="horario"><div class="wrap">
+      <h2>Lo que hace solo</h2>
+      <p>Mueve la hora y verás qué tarea sale después. El horario es un ejemplo parecido al real.</p>
+      <div class="board">
+        <div class="ctl entre"><span class="hora" id="hora">06:50</span><button class="btn" id="h-play" type="button">Pasar el día</button></div>
+        <label for="h-r" class="small">Hora del día</label>
+        <input type="range" id="h-r" min="0" max="1435" step="5" value="410" />
+        <ol id="salidas"></ol>
+      </div>
+    </div></section>
+
+    <section id="memoria"><div class="wrap">
+      <h2>Repasa el día y ordena su memoria</h2>
+      <p>Cada mañana el sistema revisa el trabajo del día anterior. De ahí salen unas propuestas de mejora, que decido yo si aplico, y una memoria al día para los agentes.</p>
+      <div class="two">
+        <div data-linea="dream"></div>
+        <div>
+          <h3>La memoria tiene tope</h3>
+          <p>Los agentes la leen al empezar, así que no puede crecer sin fin. Añade recuerdos y mira qué pasa al llegar a 200 líneas.</p>
+          <div class="box">
+            <div class="bar"><div class="lab"><span>Memoria</span><b id="mem-n"></b></div><div class="tr"><i id="mem-b"></i></div></div>
+            <p id="mem-t" class="alto3" aria-live="polite"></p>
+            <div class="ctl"><button class="btn" id="mem-add" type="button">Añadir 15 líneas</button><button class="btn quiet" id="mem-0" type="button">Empezar de nuevo</button></div>
+          </div>
+        </div>
+      </div>
+    </div></section>
+
+    <section id="busqueda"><div class="wrap">
+      <h2>Cómo encuentra algo en los documentos</h2>
+      <p>Al preguntar, busca por palabras y por significado, junta las dos listas y un modelo pequeño ordena lo que queda. La respuesta sale con los documentos que ha usado.</p>
+      <div class="box estrecha">
+        <p><b>Pregunta de ejemplo:</b> «¿Qué pasa si se llena la gráfica?»</p>
+        <div class="chips" id="rag-m" role="group" aria-label="Fase de la búsqueda"></div>
+        <ol class="rag" id="rag-l"></ol>
+        <p class="small alto4" id="rag-t"></p>
+      </div>
+    </div></section>
+
+    <section id="control"><div class="wrap">
+      <h2>Qué puede hacer y qué no</h2>
+      <p>Las acciones están en una lista cerrada. Lo que no aparece en ella no se puede pedir, ni desde la web ni por mensaje. Las delicadas esperan una confirmación.</p>
+      <div class="box estrecha">
+        <p class="small soft">Ejemplo de conversación, con un código inventado</p>
+        <p id="chat-t" class="alto4" aria-live="polite"></p>
+        <div class="bar"><div class="lab"><span>Validez del código</span><b id="ok-n">60 s</b></div><div class="tr"><i id="ok-b" style="--v:1"></i></div></div>
+        <div class="ctl"><button class="btn" id="ok-a" type="button">Pedir reinicio</button><button class="btn quiet" id="ok-c" type="button" disabled>Enviar código</button></div>
+      </div>
+    </div></section>
+
+    <section class="cierre"><div class="wrap">
+      <h2>¿Te serviría algo así en tu negocio?</h2>
+      <p>Se puede montar una parte: un buscador para tus documentos, un aviso que hoy envías a mano o un asistente que funcione en tu propio equipo. Cuéntame qué tarea te quita más tiempo.</p>
+      <a class="btn" href="/#contacto">Escríbeme</a>
+    </div></section>
+  </main>
+  <Footer />
+  <WhatsAppButton />
+</Layout>
+
+<script>
+  import '../scripts/hermes-cockpit.js';
+</script>

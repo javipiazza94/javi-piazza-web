@@ -4,14 +4,18 @@ import '../styles/global.css';
 export interface Props {
   title?: string;
   description?: string;
+  /** Ruta de la página, para canonical y og:url. */
+  path?: string;
 }
 
 const {
   title = 'Javi Piazza — Soluciones Digitales | Desarrollo Web, CRM e IA en Sevilla',
   description = 'Desarrollo web, CRM a medida y automatización con IA para PYMEs y autónomos en Sevilla. Presupuesto gratuito sin compromiso.',
+  path = '',
 } = Astro.props;
 
 const siteUrl = 'https://javipiazza.com';
+const pageUrl = `${siteUrl}${path}`;
 const ogImage = `${siteUrl}/og-image.jpg`;
 
 const schema = {
@@ -63,11 +67,11 @@ const schema = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href={siteUrl} />
+    <link rel="canonical" href={pageUrl} />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={siteUrl} />
+    <meta property="og:url" content={pageUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
